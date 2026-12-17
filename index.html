@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작가를 데이터로 살펴 보기</title>
+<meta name="claude:search" content="고등학생이 국가 통계 세 가지로 성인의 독서 선호도, 많이 읽는 책 분야, 오리지널 웹툰을 만드는 사업체를 살펴보고 작가라는 진로와 연결한 한 페이지 탐구 사이트입니다. 막대그래프와 띠그래프로 정보를 보여 주고, 집단을 고르면 수치 카드가 바뀌며, 탐구 결론과 알게 된 점, 앞으로의 계획, 데이터 출처가 이어집니다. 흰 바탕에 남색 글씨, 청록과 레몬색 강조의 진로 탐구 웹페이지입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111833);--ink:light-dark(#22305a,#e6eaf6);--soft:light-dark(#4a5370,#b4bdd6);--teal:light-dark(#0f6e70,#4fc6c4);--lemon:#ffe36e;--panel:light-dark(#f3f5fa,#1a2347);--line:light-dark(#dde2ee,#2e3966);--grey:light-dark(#8a92aa,#7d87a8);--navy:#22305a;--bar:light-dark(#22305a,#8f9ac2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2{font-family:"Gowun Batang","Noto Serif KR",serif;line-height:1.18;margin:0 0 .55em}
+h2{font-size:clamp(26px,4.2vw,38px)}h3{font-size:19px;margin:0 0 .4em;line-height:1.4}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,18px)}.in{max-width:1080px;margin:0 auto}.alt{background:var(--panel)}
+.hl{background:linear-gradient(transparent 60%,var(--lemon) 60%)}
+.small{font-size:14px;color:var(--soft)}.lead{font-size:clamp(17px,2vw,19px);color:var(--soft)}
+.two{display:grid;gap:clamp(24px,4vw,52px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.top .in{display:grid;gap:28px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+@media(max-width:780px){.top .in{grid-template-columns:minmax(0,1fr)}}
+.who{font-size:15px;color:#cfd6ee;margin-bottom:16px}
+.top h1{font-size:clamp(38px,6.4vw,62px);color:#fff}.top h1 b{color:var(--lemon);font-weight:700}
+.intro{color:#dfe4f4;font-size:clamp(16px,1.9vw,18px)}
+.rq{background:#2c3a6b;border-radius:14px;padding:14px 18px;color:#fff;font-weight:700}
+.rq small{display:block;color:var(--lemon);font-weight:500;font-size:13.5px}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+@media(max-width:520px){.kpi{grid-template-columns:minmax(0,1fr)}}
+.kpi div{background:#fff;color:var(--navy);border-radius:16px;padding:16px}
+.kpi b{display:block;font:900 clamp(30px,4vw,40px)/1.05 "Noto Sans KR",sans-serif;color:#0f6e70}
+.kpi span{font-size:14px;line-height:1.5;display:block;margin-top:6px}
+.top svg{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,18px);max-width:1180px;margin:0 auto;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:99px;background:var(--panel)}
+nav a:hover,nav a:focus-visible{background:var(--lemon);color:var(--navy);outline:none}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+</style>
+<header class="top band" id="overview">
+ <div class="in">
+  <div>
+   <div class="who">대전대신고등학교 1학년 2반 · 10221 이지성 · 진로: 작가(소설가)</div>
+   <h1>작가를 <b>데이터로</b><br>살펴 보기</h1>
+   <p class="intro">소설가를 꿈꾸는 내가 국가 통계 세 가지로 독자와 창작 시장을 들여다본 탐구입니다.</p>
+   <div class="rq"><small>탐구 질문</small>독서를 즐기는 사람은 누구이고, 그들은 어떤 책을 읽으며, 새로운 이야기는 어디서 만들어질까?</div>
+   <div class="kpi">
+    <div><b>16.1%</b><span>독서를 ‘좋아한다’고 답한 성인 (5,000명 중)</span></div>
+    <div><b>30.8%</b><span>종이책 독자가 가장 많이 읽는 소설의 비율 (분야 1위)</span></div>
+    <div><b>80.6%</b><span>오리지널 웹툰을 3건 이하만 만든 웹툰 업체 (396곳 중)</span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 520 360" role="img" aria-label="펼친 책 위로 막대가 솟아 있고 가장 높은 막대에 소설이라고 적힌 그림">
+   <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#eef1f8"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="pg2" x1="1" x2="0"><stop offset="0" stop-color="#e3e8f4"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+   <ellipse cx="260" cy="344" rx="235" ry="14" fill="#141d3d"/>
+   <rect x="98" y="150" width="58" height="124" rx="6" fill="#4fa7a5"/>
+   <rect x="170" y="196" width="58" height="78" rx="6" fill="#8b96bd"/>
+   <rect x="242" y="34" width="58" height="240" rx="6" fill="#ffe36e"/>
+   <rect x="314" y="176" width="58" height="98" rx="6" fill="#8b96bd"/>
+   <rect x="386" y="206" width="58" height="68" rx="6" fill="#4fa7a5"/>
+   <text x="271" y="70" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-weight="900" font-size="22" fill="#22305a">소설</text>
+   <text x="271" y="96" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-weight="700" font-size="17" fill="#22305a">30.8%</text>
+   <path d="M30 262 Q140 240 258 272 L258 338 Q140 308 30 326 Z" fill="url(#pg)"/>
+   <path d="M490 262 Q380 240 262 272 L262 338 Q380 308 490 326 Z" fill="url(#pg2)"/>
+   <path d="M30 326 Q140 308 258 338 L262 338 Q380 308 490 326 L490 334 Q380 318 262 346 L258 346 Q140 318 30 334 Z" fill="#c9cfe3"/>
+   <path d="M60 278 Q140 262 236 284 M60 294 Q140 278 236 300 M60 310 Q140 294 236 316 M284 284 Q380 262 460 278 M284 300 Q380 278 460 294 M284 316 Q380 294 460 310" stroke="#c3cadf" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M258 272 L262 272 L262 344 L258 344 Z" fill="#9aa3c2"/>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="목차"><div class="scroll">
+ <a href="#pref">독서 선호도</a><a href="#genre">독서 분야</a><a href="#pick">집단 고르기</a><a href="#webtoon">웹툰 창작</a><a href="#conclusion">탐구 결론</a><a href="#learn">알게 된 점</a><a href="#plan">나의 계획</a><a href="#source">데이터 출처</a>
+</div></nav>
+
+<style>
+.bars{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.row .lab{text-align:right}.row .tr{display:block;height:24px;background:var(--panel);border-radius:6px;overflow:hidden}
+.alt .row .tr{background:var(--bg)}
+.row .f{display:block;height:100%;background:var(--bar);border-radius:6px}.row .f.t{background:var(--teal)}.row .f.y{background:var(--lemon)}.row .f.g{background:var(--grey)}
+.row .v{font-weight:700;font-variant-numeric:tabular-nums}
+.gh{font-size:14px;font-weight:700;color:var(--soft);margin:16px 0 4px}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+.cols{display:grid;gap:8px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.strip{display:flex;height:46px;border-radius:10px;overflow:hidden;font-size:13.5px;font-weight:700}
+.strip span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.skey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:10px}
+.skey i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.facts li{background:var(--panel);border-radius:14px;padding:14px 16px;font-size:15.5px}
+.alt .facts li{background:var(--bg)}
+.facts b{color:var(--teal)}
+</style>
+<section class="band" id="pref"><div class="in">
+ <h2>성인 열 명 중 두 명도 안 되게 <span class="hl">책을 좋아했다</span></h2>
+ <div class="two">
+  <div>
+   <figure>
+    <div class="strip" id="st5"></div>
+    <div class="skey" id="sk5"></div>
+    <figcaption>그림 1. 성인 5,000명의 독서 선호도 (띠그래프, %)</figcaption>
+   </figure>
+   <ul class="facts" style="margin-top:22px">
+    <li>‘좋아함’(매우 + 약간)은 <b>16.1%</b>, ‘싫어함’(약간 + 매우)은 <b>43.3%</b>였다.</li>
+    <li>가장 많은 답은 ‘보통’(40.6%)이었고, 5점 만점으로 바꾸면 평균은 <b>2.63점</b>이다.</li>
+    <li>1년에 한 권이라도 읽은 독서자는 35.2%가 좋아했지만, 비독서자는 4.1%뿐이었다.</li>
+   </ul>
+  </div>
+  <figure>
+   <div class="gh" style="margin-top:0">성별</div><div class="bars" id="bS"></div>
+   <div class="gh">연령</div><div class="bars" id="bA"></div>
+   <div class="gh">학력</div><div class="bars" id="bE"></div>
+   <div class="gh">월평균 가구 소득</div><div class="bars" id="bI"></div>
+   <figcaption>그림 2. 집단별 독서를 ‘좋아한다’고 답한 비율 (막대그래프, %)</figcaption>
+  </figure>
+ </div>
+ <p style="margin-top:24px">여성(18.9%)이 남성(13.3%)보다 조금 높았고, 연령은 20대 이하가 32.9%로 가장 높았으며 나이가 많을수록 낮아져 70대 이상은 5.2%였다. 학력과 소득이 높은 집단일수록 좋아하는 비율도 높았다.</p>
+</div></section>
+
+<section class="band alt" id="genre"><div class="in">
+ <h2>무엇을 읽든 <span class="hl">소설이 1위</span>였다</h2>
+ <div class="two">
+  <figure>
+   <div class="bars" id="bG"></div>
+   <figcaption>그림 3. 종이책 독자 1,438명이 가장 많이 읽는 분야 (막대그래프, %)</figcaption>
+  </figure>
+  <figure>
+   <div class="gh" style="margin-top:0">성별</div><div class="bars" id="nS"></div>
+   <div class="gh">연령</div><div class="bars" id="nA"></div>
+   <div class="gh">연간 독서량</div><div class="bars" id="nV"></div>
+   <figcaption>그림 4. 집단별 소설을 가장 많이 읽는다고 답한 비율 (막대그래프, %)</figcaption>
+  </figure>
+ </div>
+ <ul class="facts" style="margin-top:24px">
+  <li>소설(30.8%)은 ‘기타’를 뺀 2위 경제경영(8.6%)의 3배가 넘었고, 성별·연령·학력·소득·독서량으로 나눈 <b>21개 집단 모두에서 1위</b>였다.</li>
+  <li>여성은 소설(34.8%)과 수필(10.3%)을, 남성은 경제경영(13.2%)을 상대적으로 많이 읽었다.</li>
+  <li>소설 비율은 60대(41.4%)와 1년에 21권 이상 읽는 사람(47.1%)에서 가장 높았다. 단, 21권 이상은 34명뿐이라 단정하기 어렵다.</li>
+ </ul>
+</div></section>
+
+<style>
+.pickbox{background:var(--panel);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chips button{font:500 14.5px "Noto Sans KR",sans-serif;min-height:42px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--lemon);outline-offset:1px}
+.cat{font-size:13.5px;font-weight:700;color:var(--soft)}
+.res{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}}
+.res div{background:var(--bg);border-radius:14px;padding:16px}
+.res b{display:block;font-size:30px;font-weight:900;line-height:1.15;color:var(--teal)}
+.res span{font-size:14px;color:var(--soft);line-height:1.5;display:block}
+#warn{font-size:14px;color:var(--soft);margin:12px 0 0}
+</style>
+<section class="band" id="pick"><div class="in">
+ <h2>집단을 골라 보세요</h2>
+ <p class="lead">집단을 누르면 그 집단이 독서를 얼마나 좋아하는지, 그리고 어떤 책을 많이 읽는지가 카드로 나온다.</p>
+ <div class="pickbox">
+  <div id="chips"></div>
+  <div class="res" aria-live="polite">
+   <div><b id="oL">–</b><span>독서를 좋아하는 비율<br><span id="oL2"></span></span></div>
+   <div><b id="oN">–</b><span>종이책 독자 중 소설 비율<br>(이 집단의 1위 분야)</span></div>
+   <div><b id="oS" style="font-size:23px">–</b><span>소설 다음으로 많이 읽는 분야<br><span id="oS2"></span></span></div>
+  </div>
+  <p id="warn"></p>
+ </div>
+</div></section>
+
+<section class="band alt" id="webtoon"><div class="in">
+ <h2>새 이야기는 <span class="hl">큰 업체</span>에서 더 많이 만들어졌다</h2>
+ <div class="two">
+  <div>
+   <figure>
+    <div class="strip" id="stW"></div>
+    <div class="skey" id="skW"></div>
+    <figcaption>그림 5. 웹툰 사업체 396곳의 오리지널 웹툰 제작 건수 (띠그래프, %)</figcaption>
+   </figure>
+   <ul class="facts" style="margin-top:22px">
+    <li>업체 대부분(<b>80.6%</b>)은 원작 없는 순수 창작 웹툰을 3건 이하만 만들었고, 11건 이상은 7.2%였다. 그런데도 평균은 10.3건이라, 소수의 업체가 평균을 끌어올리고 있다.</li>
+    <li>매출 100억 원 이상 업체는 평균 39.5건으로 10억 원 미만(3.7건)의 약 10배였다. 이 38곳은 전체 업체의 9.6%지만, 오리지널 웹툰의 <b>약 37%</b>를 만든 셈이다.</li>
+   </ul>
+  </div>
+  <figure>
+   <div class="gh" style="margin-top:0">매출 규모</div><div class="bars" id="w1"></div>
+   <div class="gh">직원 수</div><div class="bars" id="w2"></div>
+   <div class="gh">사업 유형</div><div class="bars" id="w3"></div>
+   <div class="gh">주 사업 분야</div><div class="bars" id="w4"></div>
+   <figcaption>그림 6. 사업체 특성별 오리지널 웹툰 평균 제작 건수 (막대그래프, 건)</figcaption>
+  </figure>
+ </div>
+</div></section>
+
+<style>
+.essay{max-width:780px}.essay p{max-width:none}
+.dark{background:var(--navy);color:#e6eaf6}.dark h2{color:#fff}.dark .small{color:#b9c2de}
+</style>
+<section class="band dark" id="conclusion"><div class="in essay">
+ <h2>탐구 결론</h2>
+ <p>세 자료를 함께 보면, 책을 좋아하는 사람이 얼마나 많은지는 집단마다 크게 달랐지만 무엇을 읽는지는 집단에 관계없이 비슷했다. 독서를 좋아하는 비율은 20대 이하(32.9%)와 대재 이상(25.8%)처럼 젊고 학력이 높은 집단에서 높았고, 70대 이상(5.2%)과 중졸 이하(3.1%)에서 낮았다. 그러나 소설은 21개 집단 모두에서 가장 많이 읽힌 분야였다. 한편 새 이야기를 직접 만드는 오리지널 웹툰은 소수의 큰 업체에 몰려 있었다. 큰 업체일수록 작가와 제작 인력, 작품을 연재할 플랫폼을 함께 갖추고 있기 때문일 수 있다.</p>
+ <p class="small" style="margin:0">집단별 비율과 한 해의 자료이므로, 학력이나 업체 규모가 원인이라고 단정할 수는 없다.</p>
+</div></section>
+
+<section class="band" id="learn"><div class="in essay">
+ <h2>탐구를 통해 알게 된 점</h2>
+ <p>이번 탐구를 통해 우리나라 성인이 독서를 얼마나 좋아하고 어떤 책을 읽는지 구체적인 수치로 확인할 수 있었다. 성인 5,000명 중 독서를 ‘좋아한다’고 답한 사람은 16.1%에 그쳤다. 여성(18.9%)이 남성(13.3%)보다 높았고, 학력이 높을수록(중졸 이하 3.1% → 대재 이상 25.8%) 높았다. 하지만 연령은 내 예상과 달리 20대 이하가 32.9%로 가장 높았고 70대 이상은 5.2%로 가장 낮았다. 또 종이책 독자가 가장 많이 읽는 분야는 소설(30.8%)이었는데, 독서를 좋아하는 집단이라고 해서 소설을 더 많이 읽는 것은 아니었다. 독서를 가장 좋아하는 20대 이하의 소설 비율은 28.6%였지만, 독서를 좋아하는 비율이 7.8%인 60대의 소설 비율은 41.4%로 더 높았다. 소설은 성별·연령·학력·소득·독서량에 관계없이 모든 집단에서 1위였다.</p>
+ <p style="margin:0">그렇다면 독자들이 찾는 새로운 이야기는 누가 만들고 있을까? 웹툰 사업체 396곳의 오리지널 웹툰 제작 건수를 보니, 80.6%의 업체가 3건 이하만 만들었다. 매출 100억 원 이상 업체는 평균 39.5건으로, 10억 원 미만 업체(3.7건)의 약 10배였다. 업체 수에 평균 건수를 곱해 보니, 매출 100억 원 이상인 38곳은 전체 업체의 약 9.6%에 불과하지만 오리지널 웹툰의 약 37%를 만든 셈이었다.</p>
+</div></section>
+
+<section class="band alt" id="plan"><div class="in essay">
+ <h2>앞으로의 나의 계획</h2>
+ <p>이번 탐구에서는 독서 선호도, 독서 분야, 오리지널 웹툰 제작 건수를 중심으로 독자와 창작 시장의 모습을 분석하였다. 앞으로는 독자가 원하는 이야기와 실제로 만들어지는 이야기 사이에 어떤 관련이 있는지 알아보고자 한다.</p>
+ <p>우선 소설 안에서도 판타지·로맨스·추리 같은 세부 장르별로 독자가 어떻게 나뉘는지 조사하고, 연령대별로 비교할 계획이다. 특히 독서를 가장 좋아하는 20~30대가 종이책 외에 웹소설이나 전자책으로는 어떤 이야기를 읽는지 살펴보고 싶다.</p>
+ <p style="margin:0">또한 소설이나 웹소설을 원작으로 한 웹툰과 원작 없이 처음부터 만든 오리지널 웹툰의 비율이 어떻게 달라지는지 조사할 계획이다. 이를 통해 이야기가 소설에서 웹툰으로 옮겨 가는 흐름을 확인하고, 작가가 활동할 수 있는 길이 어디에 열려 있는지도 살펴볼 것이다.</p>
+</div></section>
+
+<style>
+.srcl{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px}
+.srcl li{border-left:3px solid var(--teal);padding:4px 0 4px 14px}
+.calc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:0 0 22px;padding:0;list-style:none}
+.calc li{background:var(--panel);border-radius:14px;padding:14px 16px;font-size:15px}
+</style>
+<section class="band" id="source"><div class="in">
+ <h2>데이터 출처</h2>
+ <ul class="srcl">
+  <li>문화체육관광부, 국민 독서실태조사 「독서 선호도(성인)」, 2025 · 성인 5,000명</li>
+  <li>문화체육관광부, 국민 독서실태조사 「독서 분야(종이책, 성인)」, 2025 · 종이책 독자 1,438명</li>
+  <li>한국콘텐츠진흥원, 웹툰산업 실태조사 「원작이 없는 순수 창작 웹툰(오리지널 웹툰)」, 2024 · 웹툰 사업체 396곳</li>
+  <li class="small">KOSIS 국가통계포털에서 CSV로 내려받음, 2026.12.17. 수집</li>
+ </ul>
+ <h3>원자료와 계산 방법</h3>
+ <ul class="calc">
+  <li>‘좋아함’은 매우 좋아함과 약간 좋아함의 비율을, ‘싫어함’은 약간 싫어함과 매우 싫어함의 비율을 더했다.</li>
+  <li>평균 점수는 매우 좋아함 5점 ~ 매우 싫어함 1점으로 바꿔 각 비율로 가중 평균했다.</li>
+  <li>집단 고르기는 두 독서 자료를 집단 이름(성별·연령·학력·소득·독서량 21개)으로 합쳐 만들었다.</li>
+  <li>약 37%는 매출 구간별 ‘업체 수 × 평균 건수’로 어림했다: 38 × 39.5 ÷ (269 × 3.7 + 89 × 17.8 + 38 × 39.5).</li>
+ </ul>
+ <p class="small" style="max-width:none">한계: 두 독서 자료는 조사 대상이 다르고(성인 전체 / 종이책 독자), 웹툰 자료는 한 해(2024)의 사업체 자료라 해마다의 변화나 개인의 특성은 알 수 없다.</p>
+ <p class="small" style="margin:0">대전대신고등학교 1학년 2반 10221 이지성 · 질문하는 데이터 랩</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const bars=(id,rows,max,unit)=>{$(id).innerHTML=rows.map(([l,v,c])=>`<div class="row"><span class="lab">${l}</span><span class="tr"><span class="f ${c||''}" style="width:${v/max*100}%"></span></span><span class="v">${v.toFixed(1)}${unit}</span></div>`).join('')};
+const strip=(id,kid,parts)=>{$(id).innerHTML=parts.map(([l,v,bg,fg])=>`<span style="width:${v}%;background:${bg};color:${fg}" title="${l} ${v}%">${v>=8?v+'%':''}</span>`).join('');$(kid).innerHTML=parts.map(([l,v,bg])=>`<span><i style="background:${bg}"></i>${l} ${v}%</span>`).join('')};
+strip('st5','sk5',[['매우 좋아함',0.8,'#0b5557','#fff'],['약간 좋아함',15.3,'var(--teal)','#fff'],['보통',40.6,'var(--line)','var(--ink)'],['약간 싫어함',32.6,'#8a92aa','#fff'],['매우 싫어함',10.7,'#4a5370','#fff']]);
+strip('stW','skW',[['3건 이하',80.6,'var(--grey)','#fff'],['4~10건',12.1,'var(--teal)','#fff'],['11건 이상',7.2,'var(--lemon)','#22305a']]);
+const D=[["성별","남성",13.3,25.4,"경제경영",13.2,2489,616],["성별","여성",18.9,34.8,"수필",10.3,2511,822],["연령별","20대 이하",32.9,28.6,"자기계발·경제경영",11.0,738,332],["연령별","30대",27.4,30.9,"경제경영",9.2,782,369],["연령별","40대",16.2,31.8,"자기계발",8.9,865,286],["연령별","50대",10.4,27.3,"수필",11.7,971,229],["연령별","60대",7.8,41.4,"철학·종교",10.1,879,140],["연령별","70대 이상",5.2,26.4,"시",11.7,766,81],["학력별","중졸 이하",3.1,36.4,"시",29.3,514,38],["학력별","고졸·고퇴",6.6,33.8,"취미·여행·건강",10.4,1922,282],["학력별","대재 이상",25.8,29.8,"경제경영",9.8,2564,1118],["월평균가구소득","200만원 미만",3.5,39.0,"취미·여행·건강",18.8,290,30],["월평균가구소득","200~300만원",7.1,30.5,"재테크",9.7,686,115],["월평균가구소득","300~400만원",11.1,25.8,"시",10.2,1093,267],["월평균가구소득","400~500만원",17.5,29.5,"경제경영",9.3,1195,329],["월평균가구소득","500만원 이상",24.0,33.0,"경제경영",9.6,1736,696],["연간 독서량","1~5권",31.3,30.8,"수필",8.9,1187,898],["연간 독서량","6~10권",40.4,28.4,"자기계발",10.7,498,365],["연간 독서량","11~15권",45.0,31.7,"취미·여행·건강",14.3,144,111],["연간 독서량","16~20권",36.2,35.5,"경제경영",21.0,45,30],["연간 독서량","21권 이상",46.9,47.1,"수필",15.8,51,34]];
+const g=(cat,col,m)=>D.filter(d=>d[0]===cat).map(d=>[d[1],d[col],m]);
+bars('bS',g('성별',2,'t'),40,'%');bars('bA',g('연령별',2,'t'),40,'%');bars('bE',g('학력별',2,'t'),40,'%');bars('bI',g('월평균가구소득',2,'t'),40,'%');
+bars('bG',[['소설',30.8,'y'],['기타',12.3,'g'],['경제경영',8.6],['수필',7.9],['자기계발',7.9],['취미·여행·건강',7.0],['시',6.1],['철학·종교',5.7],['재테크',5.2],['과학·컴퓨터',4.5],['그림책',4.1]],32,'%');
+bars('nS',g('성별',3,'y'),50,'%');bars('nA',g('연령별',3,'y'),50,'%');bars('nV',g('연간 독서량',3,'y'),50,'%');
+bars('w1',[['100억 원 이상',39.5,'y'],['10~100억 원',17.8],['10억 원 미만',3.7,'g']],42,'건');
+bars('w2',[['50인 이상',31.4,'y'],['10~50인',16.0],['10인 미만',1.6,'g']],42,'건');
+bars('w3',[['플랫폼',32.3,'y'],['제작사(CP)',8.6,'g']],42,'건');
+bars('w4',[['서비스 제공',29.2,'y'],['기획·제작',11.4],['유통·중개',4.8],['출판',1.0,'g'],['기타',0.2,'g']],42,'건');
+const cats=[["성별","성별"],["연령별","연령"],["학력별","학력"],["월평균가구소득","월평균 가구 소득"],["연간 독서량","연간 독서량"]];
+$('chips').innerHTML=cats.map(([c,n])=>`<div class="cat">${n}</div><div class="chips">${D.map((d,i)=>d[0]===c?`<button type="button" id="g${i}" data-i="${i}" aria-pressed="false">${d[1]}</button>`:'').join('')}</div>`).join('');
+const show=i=>{const d=D[i];
+ document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ $('oL').textContent=d[2].toFixed(1)+'%';const diff=d[2]-16.1;
+ $('oL2').textContent=`성인 전체 16.1%보다 ${Math.abs(diff).toFixed(1)}%p ${diff>=0?'높음':'낮음'}`;
+ $('oN').textContent=d[3].toFixed(1)+'%';$('oS').textContent=d[4];$('oS2').textContent=d[5].toFixed(1)+'%';
+ $('warn').textContent=d[7]<100?`※ 이 집단의 독서 분야 응답자는 ${d[7]}명으로 적어서 분야 비율은 참고로만 본다.`:`독서 선호도 응답 ${d[6].toLocaleString()}명 · 독서 분야 응답 ${d[7].toLocaleString()}명`;};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(2);
+}
+</script>
+</body>
+</html>
